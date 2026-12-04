@@ -332,7 +332,7 @@ Order service remains **unauthenticated** and still trusts a client-supplied `cu
 
 ### 9.5 Rubric mapping
 
-Satisfies "**User Service:** Handles user registration, authentication, and profiles" from [PROJECT REQUIREMENTS.md](../../../PROJECT%20REQUIREMENTS.md); contributes to the least-privilege IAM task role, per-service database, CORS-correct service interaction, unit/integration testing, and CI/CD criteria. It does **not** contribute to the async SQS/Lambda criterion — that remains the reserved `platform/0008` factory's job.
+Satisfies "**User Service:** Handles user registration, authentication, and profiles" from the project rubric; contributes to the least-privilege IAM task role, per-service database, CORS-correct service interaction, unit/integration testing, and CI/CD criteria. It does **not** contribute to the async SQS/Lambda criterion — that remains the reserved `platform/0008` factory's job.
 
 ---
 

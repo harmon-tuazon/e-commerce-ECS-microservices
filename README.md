@@ -6,7 +6,7 @@ An SOA course project: a small Amazon-style storefront built as microservices on
 
 Three synchronous REST microservices — **order**, **product**, **user** — run as Docker containers on **Amazon ECS (Fargate)** behind a single shared **Application Load Balancer**, each owning its own **DynamoDB** table (polyglot persistence, no shared database). Decoupled work runs on **AWS Lambda**: the user service publishes an event to **SQS**, a Lambda worker consumes it and fans out a notification via **SNS**. A React **SPA** is served as a static site from **S3**; application auth is **Amazon Cognito**, called SPA-direct over HTTPS APIs. Images are published to **ECR**, tagged by commit SHA. All infrastructure is **Terraform**, applied by a keyless (GitHub OIDC) **GitHub Actions** CI/CD pipeline — no long-lived AWS keys anywhere in the repo. The project is deliberately cost-conscious: no NAT gateway, one shared ALB, and the billable half of the infrastructure is split out so it can be torn down to ~$0 between work sessions without losing any data.
 
-See [PROJECT REQUIREMENTS.md](PROJECT%20REQUIREMENTS.md) for the assignment brief this is built against, and [CLAUDE.md](CLAUDE.md) for the full repo conventions.
+See [CLAUDE.md](CLAUDE.md) for the full repo conventions.
 
 ## Architecture
 
