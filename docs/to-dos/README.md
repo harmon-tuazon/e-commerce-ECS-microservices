@@ -6,7 +6,7 @@
 
 | To-do | Owner | When | Status |
 | --- | --- | --- | --- |
-| [Admin-apply the OIDC trust update after the repo rename](admin-apply-oidc-repo-rename.md) | AWS admin (console-only) | **before** merging `fix/oidc-repo-rename` — CI/CD are blocked until then | Pending |
+| [Admin-apply the OIDC trust update after the repo rename](admin-apply-oidc-repo-rename.md) | AWS admin | 2026-12-04 |
 | [Confirm the SNS email subscription](confirm-sns-subscription.md) | whoever owns the demo inbox | after the first `app-base` apply with `NOTIFICATION_EMAIL` set | Pending |
 | [Create + confirm a demo Cognito account](create-demo-cognito-account.md) | repo owner / demo presenter | after `user/0001` deploys; well before the final presentation | Pending |
 

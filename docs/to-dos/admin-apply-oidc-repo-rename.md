@@ -1,10 +1,12 @@
 # Admin-apply the OIDC trust update after the repo rename
 
-- **Status:** Pending
+- **Status:** Done (2026-12-04)
 - **Owner:** AWS admin — whoever holds the admin console user from [PRD platform/0007](../action_plan/platform/0007-dynamodb-console-users.md). Console access is sufficient (steps below use CloudShell).
 - **When:** **BEFORE** merging the `fix/oidc-repo-rename` PR — and before any other PR can pass CI or any merge can deploy. Until this is applied, every CI plan and every CD run fails at the AWS login step.
 - **Source:** the GitHub repo rename `SOA_Final_Project` → `e-commerce-ECS-microservices`, fixed in the `fix/oidc-repo-rename` PR ([`terraform/variables.tf`](../../terraform/variables.tf) `github_repo` default).
 - **Verification:** the *Terraform fmt / validate / plan* check on the `fix/oidc-repo-rename` PR gets past **Configure AWS credentials** without `Not authorized to perform sts:AssumeRoleWithWebIdentity`.
+
+> **Done (2026-12-04):** applied locally with admin credentials (not CloudShell). **Deviation:** the first two applies used the plain renamed name, then a value missing the owner ID — both failed CI, because GitHub had switched this repo to the immutable `sub` format. The third apply (`harmon-tuazon@127283161/e-commerce-ECS-microservices@1297540428`) matched, and CI on PR #36 passed the AWS login step.
 
 ## What broke
 
