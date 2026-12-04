@@ -13,6 +13,7 @@
 
 | To-do | Owner | Completed |
 | --- | --- | --- |
+| [Admin-apply the OIDC trust update after the repo rename](admin-apply-oidc-repo-rename.md) | AWS admin | 2026-12-04 |
 | [Merge the stacked PRs in order](merge-stacked-prs-in-order.md) | repo owner | 2026-07-28 |
 | [Admin-apply the deployer `lambda:*` grant](admin-apply-lambda-grant.md) | AWS admin (console-only) | 2026-07-28 |
 | [Set the `NOTIFICATION_EMAIL` Actions variable](set-notification-email-variable.md) | repo owner (GitHub UI) | 2026-07-28 |
