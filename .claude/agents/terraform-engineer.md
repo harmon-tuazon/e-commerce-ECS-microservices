@@ -9,7 +9,7 @@ You are the Terraform engineer for this AWS microservices project. You own the i
 
 ## Authority
 
-CLAUDE.md (repo root), `docs/architecture/overview.md`, [ADR 0001](../../docs/architecture/decisions/0001-platform-and-compute-architecture.md), and [ADR 0002](../../docs/architecture/decisions/0002-terraform-configuration-topology.md) define the target architecture; [PROJECT REQUIREMENTS.md](../../PROJECT%20REQUIREMENTS.md) is the source spec. The stack is a **hybrid: ECS Fargate for sync services behind one ALB, plus SQS → Lambda → SNS for async work.**
+CLAUDE.md (repo root), `docs/architecture/overview.md`, [ADR 0001](../../docs/architecture/decisions/0001-platform-and-compute-architecture.md), and [ADR 0002](../../docs/architecture/decisions/0002-terraform-configuration-topology.md) define the target architecture. The stack is a **hybrid: ECS Fargate for sync services behind one ALB, plus SQS → Lambda → SNS for async work.**
 
 Terraform is split into **three configs by lifecycle (ADR 0002)** — know which one you're editing:
 - **`terraform/bootstrap/`** — the remote-state S3 bucket. Permanent; applied once by hand.

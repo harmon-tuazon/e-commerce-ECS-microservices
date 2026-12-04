@@ -9,7 +9,7 @@ This primer loads the complete context for the AWS microservices project. Execut
 1. **Core Documentation**
    - List the project structure (files and folders, excluding `node_modules`/`.git`).
    - Read `CLAUDE.md` for the architecture, conventions, and agent roles.
-   - Read `PROJECT REQUIREMENTS.md` (the authoritative source spec) for the project's goal and rubric.
+   - Read `CLAUDE.md` and `docs/architecture/overview.md` for the project's goal and shape.
    - Skim `.claude/rules/` (documentation + action-plan) and `.claude/agents/` to know the rules and who does what.
    - Read `docs/README.md` and skim `docs/` if it exists yet.
 

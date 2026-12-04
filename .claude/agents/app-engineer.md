@@ -12,7 +12,7 @@ You are the application engineer for this AWS microservices project. You own the
 Build each service **to its spec, not from scratch**. The authoritative sources, in order:
 
 - **Requirements, use cases & business rules, service boundaries, APIs, and how services interact** → `docs/architecture/`.
-- **How the app fits the cloud** → CLAUDE.md (repo root) and [PROJECT REQUIREMENTS.md](../../PROJECT%20REQUIREMENTS.md).
+- **How the app fits the cloud** → CLAUDE.md (repo root) and `docs/architecture/overview.md`.
 - **Per-service decisions** (language, framework, database choice) → the relevant ADR under `docs/architecture/decisions/`.
 
 If a request conflicts with these, follow the spec and say so. When the spec is genuinely silent on a detail, pick the simplest option consistent with the rest of the design and flag it — don't invent a feature. The concrete set of services is **not yet defined**; when scaffolding a new one, mirror the layout and conventions of any existing service rather than introducing a new pattern.

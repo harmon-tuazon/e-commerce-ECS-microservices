@@ -21,3 +21,41 @@ coverage/
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+
+# Personal Linux-admin labs (single-owner; kept local, not part of the app)
+linux-labs/
+
+# Course deliverables & exam artifacts (kept local, not part of the app)
+SOA_Final_Presentation.pptx
+SOA915_Report_Presentation.pptx
+SOA915_Final_Report.md
+SOA915_Final_Report.docx
+SOA915_Presentation_Script.pdf
+SOA915_Sumer 20026 - Final exam.md
+
+# Personal M365 / Modern Workplace labs (single-owner; kept local, not part of the app)
+m365-labs/
+
+# Personal AZ-104 Azure labs (single-owner; kept local, not part of the app)
+az104-labs/
+
+# Personal career timeline (single-owner)
+CAREER-TIMELINE.md
+
+# Handoff prompt (single-owner)
+HANDOFF-PROMPT.md
+
+# Personal Python/Bash scripting labs (single-owner; kept local, not part of the app)
+scripting-labs/
+
+# Personal Terraform / Kubernetes / Ansible labs (single-owner; kept local, not part of the app)
+terraform-labs/
+k8s-labs/
+ansible-labs/
+
+# Personal GitHub Actions / observability labs (single-owner; kept local, not part of the app)
+github-actions-labs/
+observability-labs/
+
+# Personal career roadmap (single-owner)
+CAREER-ROADMAP.md
