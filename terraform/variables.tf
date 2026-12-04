@@ -13,7 +13,7 @@ variable "name_prefix" {
 }
 
 variable "github_repo" {
-  description = "GitHub repository (in \"owner/repo\" form) allowed to assume the deployer role via OIDC."
+  description = "GitHub repository allowed to assume the pipeline roles via OIDC, in GitHub's immutable-subject form: owner@ownerId/repo@repoId (see `gh api repos/<owner>/<repo>/actions/oidc/customization/sub`)."
   type        = string
-  default     = "harmon-tuazon/e-commerce-ECS-microservices@1297540428"
+  default     = "harmon-tuazon@127283161/e-commerce-ECS-microservices@1297540428"
 }
