@@ -16,9 +16,24 @@ Both pipeline roles trust GitHub's OIDC token only when its `sub` claim names th
 | `soa-deployer` (CD) | `repo:<github_repo>:ref:refs/heads/main` |
 | `soa-ci-plan` (CI) | `repo:<github_repo>:pull_request` |
 
-GitHub puts the repo's **current name** in that claim. After the rename the token says
-`repo:harmon-tuazon/e-commerce-ECS-microservices:…`, the trust policies still said
-`repo:harmon-tuazon/SOA_Final_Project:…`, and AWS refused both roles. First seen on PR #35.
+Two things changed at once, and AWS refused both roles (first seen on PR #35):
+
+1. **The repo was renamed.** The trust policies still named `harmon-tuazon/SOA_Final_Project`.
+2. **GitHub switched this repo to the "immutable subject" `sub` format**, which embeds the owner and
+   repo **IDs** alongside their names. The token's `sub` is now:
+   ```
+   repo:harmon-tuazon@127283161/e-commerce-ECS-microservices@1297540428:pull_request
+   ```
+   — not `repo:harmon-tuazon/e-commerce-ECS-microservices:pull_request`. The first fix attempt
+   (new name only) applied cleanly but still failed for this reason. Check the live format with:
+   ```bash
+   gh api repos/harmon-tuazon/e-commerce-ECS-microservices/actions/oidc/customization/sub
+   ```
+   (`sub_claim_prefix` is the part before `:pull_request` / `:ref:…`.)
+
+The fix sets `github_repo` to the immutable form,
+`harmon-tuazon@127283161/e-commerce-ECS-microservices@1297540428`, so `repo:${var.github_repo}:…` in
+`iam.tf` produces the exact `sub` GitHub sends. The IDs are public GitHub identifiers, not secrets.
 
 ## Why this can't be automated
 
@@ -62,6 +77,8 @@ only path.
 
 ## Avoiding a repeat
 
-The trust is keyed on the repo **name**, so any future rename (or transfer to another owner) breaks it
-the same way. If that's likely, GitHub can be configured to put the immutable `repository_id` in the
-`sub` claim instead — a separate, deliberate change to both trust policies.
+The immutable `sub` still contains the owner and repo **names**, so a future rename or transfer breaks
+the trust the same way. If renames are likely, match on the IDs only — e.g. `StringLike` on
+`repo:*@127283161/*@1297540428:pull_request` — a separate, deliberate change to both trust policies.
+Whenever CI fails with `Not authorized to perform sts:AssumeRoleWithWebIdentity`, compare the
+`gh api …/oidc/customization/sub` output with the live trust policy first.

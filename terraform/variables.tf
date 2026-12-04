@@ -15,5 +15,5 @@ variable "name_prefix" {
 variable "github_repo" {
   description = "GitHub repository (in \"owner/repo\" form) allowed to assume the deployer role via OIDC."
   type        = string
-  default     = "harmon-tuazon/e-commerce-ECS-microservices"
+  default     = "harmon-tuazon/e-commerce-ECS-microservices@1297540428"
 }
